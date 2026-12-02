@@ -94,6 +94,10 @@ async def registration_user_zoom_link(user: User) -> bool:
         await fill_element("question_last_name", contact.last_name)
         await fill_element("question_email", contact.email)
 
+        from selenium.webdriver.common.keys import Keys
+
+        driver.switch_to.active_element.send_keys(Keys.TAB, Keys.TAB, Keys.SPACE)
+
     for i in range(3):
         driver.get(url=user.url_registration)
         await asyncio.sleep(1)
