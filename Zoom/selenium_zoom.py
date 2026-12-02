@@ -120,7 +120,7 @@ async def registration_user_zoom_link(user: User) -> bool:
 
             driver.find_element(By.XPATH, xpath).click()
         except web_error:
-            await asyncio.sleep(4)
+            await asyncio.sleep(1)
             continue
 
         # check page is registration - ok
